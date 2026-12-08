@@ -1,0 +1,168 @@
+% !TeX program = xelatex
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage{ctex}
+\usepackage{beihang-slides}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\renewcommand{\BeihangContentsTitle}{目录}
+
+\title{Beihang Beamer Template}
+\subtitle{项目介绍与排版示例}
+\author{作者姓名}
+\date{日期}
+
+\begin{document}
+
+\begin{frame}[plain,c,noframenumbering]
+  \titlepage
+\end{frame}
+
+\section{项目结构与使用}
+
+\begin{frame}{项目结构}
+  基于 Metropolis 的 Beamer 模板，使用北航蓝和 16:9 页面。
+  \begin{itemize}
+    \item \texttt{beihang-slides.sty}：主题、字体、配色和目录样式。
+    \item \texttt{demo.tex}：中文示例，使用 ctex + XeLaTeX。
+    \item \texttt{assets/}：Logo 和图片。
+    \item \texttt{README.md}：仓库说明。
+    \item \texttt{.latexmkrc}：编译引擎、输出目录和默认文件。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{编译与使用}
+  在仓库根目录运行：
+\begin{verbatim}
+latexmk
+\end{verbatim}
+  生成的 PDF 位于 \texttt{build/demo.pdf}。
+
+  \medskip
+  \begin{itemize}
+    \item 修改标题、作者、日期和正文。
+    \item 用 \texttt{\textbackslash section} 划分章节，章节开始时自动显示目录。
+    \item 每个 \texttt{frame} 对应一页，图片放在 \texttt{assets/} 中。
+    \item ctex 不传字体选项，沿用默认配置。
+  \end{itemize}
+\end{frame}
+
+\section{排版示例}
+
+\begin{frame}{多级列表}
+  \begin{itemize}
+    \item 实验配置
+      \begin{itemize}
+        \item 数据集
+          \begin{itemize}
+            \item 训练集：用于模型训练。
+            \item 测试集：用于结果评估。
+          \end{itemize}
+        \item 指标：准确率、运行时间和显存占用。
+      \end{itemize}
+    \item 实验流程
+      \begin{enumerate}
+        \item 准备数据。
+        \item 运行实验。
+        \item 汇总结果。
+      \end{enumerate}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{文本与公式}
+  普通文字、\textbf{加粗文字}和\alert{强调文字}可以组合使用。
+
+  \begin{block}{均值与方差}
+    \begin{align*}
+      \bar{x} &= \frac{1}{n}\sum_{i=1}^{n}x_i, \\
+      \sigma^2 &= \frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^2.
+    \end{align*}
+  \end{block}
+  \begin{itemize}
+    \item 行内公式：$y=ax+b$。
+    \item 下标与上标：$x_i$、$x^2$；希腊字母：$\alpha$、$\beta$。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{三线表}
+  \centering
+  \begin{table}
+    \caption{示例数据}
+    \begin{tabular}{lrrr}
+      \toprule
+      方法 & 准确率（\%） & 耗时（秒） & 显存（GB） \\
+      \midrule
+      基准方法 & 88.2 & 12.4 & 8.0 \\
+      方法 A & 90.1 & 10.8 & 7.5 \\
+      方法 B & \textbf{91.3} & \textbf{9.6} & \textbf{7.0} \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \medskip
+  {\footnotesize\color{gray}数值仅用于展示表格排版。\par}
+\end{frame}
+
+\begin{frame}{图片与文字分栏}
+  \begin{columns}[onlytextwidth]
+    \begin{column}{0.40\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{assets/beihang-logo.pdf}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item 左侧展示图片，右侧添加说明。
+        \item 图片用 \texttt{\textbackslash linewidth} 控制宽度。
+        \item 两栏默认垂直居中。
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{TikZ 流程图}
+  \centering
+  \begin{tikzpicture}[
+    node distance=8mm and 10mm,
+    processnode/.style={draw=BeihangBlue,fill=BeihangBlue!8,
+      rounded corners=2pt,minimum width=22mm,minimum height=10mm,
+      align=center,font=\small},
+    flow/.style={-{Stealth},thick,draw=BeihangBlue}
+  ]
+    \node[processnode] (input) {输入数据};
+    \node[processnode,right=of input] (process) {数据处理};
+    \node[processnode,right=of process] (model) {模型计算};
+    \node[processnode,right=of model] (output) {输出结果};
+    \node[processnode,below=of model] (evaluate) {结果评估};
+    \draw[flow] (input) -- (process);
+    \draw[flow] (process) -- (model);
+    \draw[flow] (model) -- (output);
+    \draw[flow] (output.south) |- (evaluate.east);
+    \draw[flow] (evaluate.west) -| (process.south);
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}[fragile]{代码片段}
+  \begin{verbatim}
+def mean(values):
+    return sum(values) / len(values)
+
+samples = [2, 4, 6, 8]
+print(mean(samples))
+  \end{verbatim}
+  \medskip
+  \begin{itemize}
+    \item \texttt{verbatim} 保留代码缩进与换行。
+    \item 包含代码的页面使用 \texttt{frame[fragile]}。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[plain,c,noframenumbering]
+  \centering
+  \Huge{\alert{Thank you!}}
+
+  \medskip
+
+  \Large{Questions?}
+\end{frame}
+
+\end{document}

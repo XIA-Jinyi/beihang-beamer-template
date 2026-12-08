@@ -1,0 +1,118 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beihang-slides}[2026/12/08 Reusable Beihang Metropolis slide style]
+
+% Language support belongs in the document, not in the shared theme.
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+\else
+  \RequirePackage[no-math]{fontspec}
+\fi
+\RequirePackage{xspace}
+
+\usetheme[progressbar=frametitle,sectionpage=none,numbering=fraction,block=fill]{metropolis}
+
+% Use the same font family with both engines; no OS font installation needed.
+\ifPDFTeX
+  \RequirePackage[type1,light]{FiraSans}
+  \RequirePackage[type1]{FiraMono}
+\else
+  \setsansfont{FiraSans-Light.otf}[
+    BoldFont=FiraSans-Regular.otf,
+    ItalicFont=FiraSans-LightItalic.otf,
+    BoldItalicFont=FiraSans-Italic.otf
+  ]
+  \setmonofont{FiraMono-Regular.otf}[BoldFont=FiraMono-Medium.otf]
+\fi
+
+% Colors: Beihang blue, black body text, and white background.
+\definecolor{BeihangBlue}{HTML}{153B82}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{background}{bg=white}
+\setbeamercolor{palette primary}{fg=black,bg=white}
+\setbeamercolor{titlelike}{fg=BeihangBlue,bg=white}
+\setbeamercolor{frametitle}{fg=BeihangBlue,bg=white}
+\setbeamercolor{structure}{fg=BeihangBlue}
+\setbeamercolor{alerted text}{fg=BeihangBlue}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamercolor{example text}{fg=BeihangBlue}
+\setbeamercolor{progress bar}{fg=BeihangBlue,bg=BeihangBlue!15!white}
+\setbeamercolor{title separator}{fg=BeihangBlue,bg=white}
+\setbeamercolor{block title}{fg=white,bg=BeihangBlue}
+\setbeamercolor{block body}{fg=black,bg=BeihangBlue!15!white}
+\setbeamercolor{block title alerted}{fg=white,bg=BeihangBlue}
+\setbeamercolor{block body alerted}{fg=black,bg=BeihangBlue!15!white}
+\setbeamercolor{block title example}{fg=white,bg=BeihangBlue}
+\setbeamercolor{block body example}{fg=black,bg=BeihangBlue!15!white}
+\setbeamercolor{footnote}{fg=black}
+\setbeamercolor{footnote mark}{fg=black}
+\setbeamercolor{page number in head/foot}{fg=black}
+\setbeamercolor{bibliography entry author}{fg=black}
+\setbeamercolor{bibliography entry title}{fg=black}
+\setbeamercolor{bibliography entry location}{fg=black}
+\setbeamercolor{bibliography entry note}{fg=black}
+
+% \setbeamertemplate{itemize item}[triangle]
+
+\titlegraphic{\includegraphics[width=0.38\textwidth]{assets/beihang-logo.pdf}}
+
+% Fit the Metropolis cover within Beamer's available frame height.
+\setbeamertemplate{title page}{
+  \begin{minipage}[b][\textheight]{\textwidth}
+    \bigskip
+    \inserttitlegraphic
+    \vfill
+    \bigskip
+    \usebeamertemplate*{title}
+    \usebeamertemplate*{subtitle}
+    \usebeamertemplate*{title separator}
+    \usebeamertemplate*{author}
+    \usebeamertemplate*{date}
+    \usebeamertemplate*{institute}
+    \vfill
+  \end{minipage}
+}
+
+% Show every section; highlight only the section being entered.
+\newlength{\sectionnumberwidth}
+\setbeamercolor{section number projected}{fg=white,bg=BeihangBlue}
+\setbeamertemplate{section in toc}{%
+  % Keep a fixed number column and center both marker styles within it.
+  \setlength{\sectionnumberwidth}{2em}%
+  \noindent\leavevmode%
+  \makebox[\sectionnumberwidth][l]{%
+    \ifnum\inserttocsectionnumber=\value{section}\relax%
+      {\usebeamerfont*{section number projected}%
+       \usebeamercolor[bg]{section number projected}%
+       \vrule width2.25ex height1.85ex depth.4ex%
+       \hskip-2.25ex%
+       \hbox to2.25ex{\hfil\color{fg}\inserttocsectionnumber\hfil}}%
+    \else%
+      {\usebeamerfont*{section number projected}%
+       \color{black}%
+       \hbox to2.25ex{\hfil\inserttocsectionnumber\hfil}}%
+    \fi%
+  }%
+  \ifnum\inserttocsectionnumber=\value{section}\relax%
+    \color{BeihangBlue}\bfseries%
+  \else%
+    \color{black}\mdseries%
+  \fi%
+  \inserttocsection\par%
+}
+\setbeamertemplate{section page}{
+  \begin{minipage}{0.85\textwidth}
+    \tableofcontents[sectionstyle=show/show,hideallsubsections]
+  \end{minipage}
+}
+% Override this command in the document to localize the section agenda.
+\newcommand{\BeihangContentsTitle}{Contents}
+\AtBeginSection[]{
+  \begin{frame}[c]{\BeihangContentsTitle}
+    \centering
+    \sectionpage
+  \end{frame}
+}
+
+\endinput
